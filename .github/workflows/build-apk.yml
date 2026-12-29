@@ -45,8 +45,12 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           printf '%s\n' "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" "platform-tools" "build-tools;36.1.0" "platforms;android-36"
+          CMDLINE_ROOT="$(dirname "$(dirname "$SDKMANAGER")")"
+          if [ ! -e "$SDK/cmdline-tools/latest" ]; then
+            ln -s "$CMDLINE_ROOT" "$SDK/cmdline-tools/latest"
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "build-tools;36.1.0" "platforms;android-36"
 
       - name: Cache Godot editor and Android templates
         uses: actions/cache@v4
