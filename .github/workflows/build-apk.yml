@@ -112,6 +112,13 @@ jobs:
           set -o pipefail
           "$GODOT" --headless --xr-mode off --path . --script res://tests/test_rules.gd 2>&1 | tee tests.log
 
+      - name: Run headless scene smoke test
+        run: |
+          set -o pipefail
+          "$GODOT" --headless --xr-mode off --path . --quit-after 12 2>&1 | tee smoke.log
+          echo "--- smoke log error scan ---"
+          grep -E "SCRIPT ERROR|ERROR:|WARNING:" smoke.log || true
+
       - name: Export OpenXR debug APK
         run: |
           set -euo pipefail
@@ -151,6 +158,7 @@ jobs:
           path: |
             import.log
             tests.log
+            smoke.log
             export.log
             badging.txt
           if-no-files-found: ignore

@@ -108,7 +108,7 @@ func _make_controller(tracker_name: String, node_name: String) -> XRController3D
 
 func _detect_xr() -> void:
 	var xr_interface := XRServer.find_interface("OpenXR")
-	if xr_interface != null and not xr_interface.is_initialized():
+	if xr_interface != null and not xr_interface.is_initialized() and DisplayServer.get_name() != "headless":
 		xr_interface.initialize()
 	xr_active = xr_interface != null and xr_interface.is_initialized()
 	if xr_active:
