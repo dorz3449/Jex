@@ -118,6 +118,10 @@ jobs:
           "$GODOT" --headless --xr-mode off --path . --quit-after 12 2>&1 | tee smoke.log
           echo "--- smoke log error scan ---"
           grep -E "SCRIPT ERROR|ERROR:|WARNING:" smoke.log || true
+          if grep -qE "SCRIPT ERROR|ERROR:" smoke.log; then
+            echo "Headless scene smoke test reported runtime errors."
+            exit 1
+          fi
 
       - name: Export OpenXR debug APK
         run: |
@@ -139,7 +143,7 @@ jobs:
           "$BUILD_TOOLS/aapt2" dump badging build/Jex-pump-room.apk | tee badging.txt
           grep -q "package: name='com.dorz3449.jex'" badging.txt
           grep -q "native-code: 'arm64-v8a'" badging.txt
-          unzip -l build/Jex-pump-room.apk | grep -E "lib/arm64-v8a/.*godot.*\.so" | head -n 5
+          unzip -l build/Jex-pump-room.apk | grep -iE "lib/arm64-v8a|openxr" | head -n 20 || true
           sha256sum build/Jex-pump-room.apk
 
       - name: Upload APK

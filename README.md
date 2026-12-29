@@ -30,7 +30,7 @@ Keep a clear play space. Arm-driven launches can be fast. This is a comfort-mind
 
 ## APK build
 
-The GitHub Actions workflow `.github/workflows/build-apk.yml` builds the Android OpenXR APK on every push to `main` and on manual dispatch. It downloads Godot 4.8, imports the project, runs the headless rule tests, exports the arm64-v8a Quest APK, verifies the signature and manifest with `apksigner`/`aapt2`, and uploads the APK as the **Jex-pump-room-apk** artifact.
+The GitHub Actions workflow `.github/workflows/build-apk.yml` builds the Android OpenXR APK on every push to `main` and on manual dispatch. It downloads Godot 4.8, imports the project, runs the headless rule tests, launches the real scene headlessly to catch runtime setup errors, exports the arm64-v8a Quest APK, verifies the signature and manifest with `apksigner`/`aapt2`, and uploads the APK as the **Jex-pump-room-apk** artifact.
 
 The APK is a debug-signed development build (`com.dorz3449.jex`) intended for sideloading / Quest developer mode, not a store release.
 
