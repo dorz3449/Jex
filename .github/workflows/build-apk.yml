@@ -105,12 +105,12 @@ jobs:
       - name: Import project and check GDScript
         run: |
           set -o pipefail
-          "$GODOT" --headless --path . --import 2>&1 | tee import.log
+          "$GODOT" --headless --xr-mode off --path . --import 2>&1 | tee import.log
 
       - name: Run headless gameplay rule tests
         run: |
           set -o pipefail
-          "$GODOT" --headless --path . --script res://tests/test_rules.gd 2>&1 | tee tests.log
+          "$GODOT" --headless --xr-mode off --path . --script res://tests/test_rules.gd 2>&1 | tee tests.log
 
       - name: Export OpenXR debug APK
         run: |
