@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0" stop-color="#12323a"/>
+      <stop offset="0.58" stop-color="#07161d"/>
+      <stop offset="1" stop-color="#02070b"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d7a6c"/>
+      <stop offset="1" stop-color="#233630"/>
+    </linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe19a"/>
+      <stop offset="1" stop-color="#ff8a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="244" r="178" fill="none" stroke="#36d7e8" stroke-width="10" stroke-dasharray="26 18" opacity="0.6"/>
+  <path d="M150 370 C118 318 132 244 176 212 C182 148 226 116 268 128 C322 102 376 144 372 206 C420 252 404 332 362 372 C330 408 192 410 150 370 Z" fill="url(#fur)" stroke="#93b8a3" stroke-width="10"/>
+  <path d="M202 220 C226 190 286 190 310 220 C320 250 304 286 256 298 C208 286 192 250 202 220 Z" fill="#b9b29a"/>
+  <ellipse cx="228" cy="242" rx="15" ry="20" fill="#061216"/>
+  <ellipse cx="284" cy="242" rx="15" ry="20" fill="#061216"/>
+  <circle cx="232" cy="237" r="5" fill="#36d7e8"/>
+  <circle cx="280" cy="237" r="5" fill="#36d7e8"/>
+  <path d="M208 318 C226 340 286 340 304 318 C292 364 220 364 208 318 Z" fill="#0b171c"/>
+  <path d="M206 324 L220 348 L232 328 L246 354 L256 330 L266 354 L280 328 L292 348 L306 324" fill="none" stroke="#e9dfbd" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M256 130 C252 94 270 72 300 58" fill="none" stroke="#4b655a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="304" cy="56" r="17" fill="url(#lamp)"/>
+  <path d="M152 388 L104 444 M360 388 L408 444" stroke="#4b655a" stroke-width="30" stroke-linecap="round"/>
+  <path d="M112 432 L86 468 M396 432 L424 468" stroke="#b9b29a" stroke-width="14" stroke-linecap="round"/>
+  <text x="256" y="488" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="10" fill="#f2c15a">JEX</text>
+</svg>

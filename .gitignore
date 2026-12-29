@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.translation
+openxr_action_map.tres
+
+# Build outputs
+build/
+*.apk
+*.aab
+*.pck
+*.idsig
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
